@@ -247,6 +247,10 @@ class UIntView final {
     // Because unsigned overflow and underflow are defined to be modulo 2**N,
     // where N is the number of bits in the type, this is entirely
     // standards-compliant.
+    EMBOSS_CHECK(value >= 0);
+    EMBOSS_CHECK(static_cast</**/ ::std::uint64_t>(value) <=
+                 ((static_cast<ValueType>(1) << (Parameters::kBits - 1)) << 1) - 1);
+    EMBOSS_CHECK(Parameters::ValueIsOk(value));
     return value >= 0 &&
            static_cast</**/ ::std::uint64_t>(value) <=
                ((static_cast<ValueType>(1) << (Parameters::kBits - 1)) << 1) -
@@ -285,6 +289,8 @@ class UIntView final {
     return UncheckedRead() == other.UncheckedRead();
   }
   bool IsComplete() const {
+    EMBOSS_CHECK(buffer_.Ok());
+    EMBOSS_CHECK(buffer_.SizeInBits() >= Parameters::kBits);
     return buffer_.Ok() && buffer_.SizeInBits() >= Parameters::kBits;
   }
 
